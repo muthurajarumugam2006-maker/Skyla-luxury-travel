@@ -7,4 +7,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
-frontend/public/videos/
+frontend/public/videos/*.mp4
+frontend/public/videos/*.webm

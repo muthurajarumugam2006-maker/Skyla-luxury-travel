@@ -203,4 +203,17 @@ skyla-travel/
 
 ---
 
+## GitHub Pages Preview
+
+The frontend is configured to deploy to GitHub Pages at
+`https://muthurajarumugam2006-maker.github.io/Skyla-luxury-travel/`.
+In the repository, open **Settings → Pages** and set the build source to
+**GitHub Actions**. The workflow builds and deploys the frontend on pushes to
+`master`.
+
+GitHub Pages hosts only the static frontend; API-backed features need the
+backend deployed separately and configured with an API URL.
+
+---
+
 *Engineered with precision for SKYLA — The World, Within Your Journey.*
