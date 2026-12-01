@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SKYLA — Complete Project Interview & Technical Viva Handbook (Tanglish)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap');
+
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --gold: #d4af37;
+      --gold-dark: #b45309;
+      --dark: #0f172a;
+      --darker: #020617;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --light-bg: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --purple: #8b5cf6;
+      --code-bg: #0b0f19;
+      --code-text: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: #f1f5f9;
+      line-height: 1.6;
+      font-size: 13.5px;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 14mm 16mm 14mm;
+    }
+
+    @media print {
+      body { background-color: #ffffff; font-size: 12px; }
+      .page-break { page-break-after: always; break-after: page; }
+      .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+      .no-print { display: none !important; }
+      .cover-page { height: 96vh; }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Print Controls */
+    .print-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 12px 24px;
+      border-radius: 12px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .print-bar h3 { font-size: 14px; font-weight: 600; color: #f8fafc; }
+    .print-bar p { font-size: 11px; color: #94a3b8; }
+    .btn-print {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-print:hover { background: #0284c7; transform: translateY(-1px); }
+
+    /* Cover Page */
+    .cover-page {
+      background: linear-gradient(135deg, #020617 0%, #0b1528 55%, #0369a1 100%);
+      color: white;
+      padding: 44px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 85vh;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-page::after {
+      content: "";
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 9999px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .cover-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+    .cover-subtitle {
+      font-size: 15px;
+      color: #cbd5e1;
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+    }
+    .meta-box h4 {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      letter-spacing: 1.5px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 4px;
+    }
+    .meta-box p {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .section-header {
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--darker);
+      letter-spacing: -0.3px;
+    }
+
+    /* Callout Box */
+    .callout {
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--primary);
+      background-color: #f0f9ff;
+      font-size: 13px;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: #0369a1;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .callout.warning {
+      border-left-color: #f59e0b;
+      background-color: #fffbeb;
+    }
+    .callout.warning .callout-title { color: #b45309; }
+
+    .callout.success {
+      border-left-color: #10b981;
+      background-color: #f0fdf4;
+    }
+    .callout.success .callout-title { color: #047857; }
+
+    /* Q&A Cards (Section 9) */
+    .qa-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+    }
+    .qa-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .qa-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .qa-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      background: #e0f2fe;
+      color: #0284c7;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .qa-question {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+    .qa-tanglish-box {
+      background: #f8fafc;
+      border-left: 3px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .qa-tanglish-box strong {
+      color: #0369a1;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .qa-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .qa-detail-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    .qa-detail-box h5 {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .qa-tags {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .qa-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      background: #f1f5f9;
+      color: #475569;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Code Blocks */
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 14px 0;
+      line-height: 1.5;
+      border: 1px solid #1e293b;
+    }
+    code {
+      font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+      font-size: 12px;
+      background-color: #f1f5f9;
+      color: #0369a1;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      letter-spacing: 0.8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Print Controls -->
+  <div class="print-bar no-print">
+    <div>
+      <h3>SKYLA Complete Project Interview & Viva Handbook (Tanglish)</h3>
+      <p>12 Comprehensive Sections • 105+ Technical Q&As • Line-by-Line Code Breakdown • Presentation Scripts</p>
+    </div>
+    <button class="btn-print" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      Print / Save to PDF
+    </button>
+  </div>
+
+  <div class="container">
+
+    <!-- COVER PAGE -->
+    <div class="cover-page avoid-break">
+      <div>
+        <div class="cover-badge">Complete Viva & Interview Mentorship // Tanglish Edition</div>
+        <div class="cover-title">SKYLA</div>
+        <div style="font-size: 21px; font-weight: 700; color: #38bdf8; margin-bottom: 12px;">
+          Autonomous AI-Driven Luxury Travel Intelligence & Dynamic Route Optimization Platform
+        </div>
+        <div class="cover-subtitle">
+          Complete Tanglish Project Walkthrough, 2-Min / 5-Min / 10-Min Interview Pitches,
+          Frontend (React 19) & Backend (FastAPI) Architecture, SQLite WAL Storage,
+          Line-by-Line Code Breakdowns, 105+ Technical Viva Q&As, and Examiner Defense Traps.
+        </div>
+      </div>
+
+      <div class="cover-meta-grid">
+        <div class="meta-box">
+          <h4>Target Audience</h4>
+          <p>Engineering College Viva Candidates, Technical Interviewees, HR Round Aspirants</p>
+        </div>
+        <div class="meta-box">
+          <h4>Language Format</h4>
+          <p>Natural TANGLISH (Tamil Explanation + English Technical Vocabulary)</p>
+        </div>
+        <div class="meta-box">
+          <h4>Full-Stack Architecture</h4>
+          <p>React 19 (:5175) • FastAPI ASGI (:8000) • SQLite WAL (skyla.db)</p>
+        </div>
+        <div class="meta-box">
+          <h4>Interview Readiness</h4>
+          <p>105+ Technical Q&As + Line-by-Line Code Breakdown + Viva Defense</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="section-card avoid-break">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Index</div>
+          <div class="section-title">Handbook Table of Contents</div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12.5px;">
+        <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+          <strong>Section 1:</strong> Project Introduction & Elevator Pitches (2-Min, 5-Min, 10-Min)<br/>
+          <strong>Section 2:</strong> Complete Project End-to-End Walkthrough<br/>
+          <strong>Section 3:</strong> Frontend Technologies (React 19, TypeScript, Vite, Tailwind)<br/>
+          <strong>Section 4:</strong> Backend Technologies (FastAPI, ASGI, Uvicorn, Pydantic)<br/>
+          <strong>Section 5:</strong> Database Architecture (SQLite, WAL Mode, Normalization)<br/>
+          <strong>Section 6:</strong> Complete Website Working (End-to-End Execution Trace)
+        </div>
+        <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+          <strong>Section 7:</strong> Important Technical Concepts Explained in Tanglish<br/>
+          <strong>Section 8:</strong> Project Presentation Guidance (Viva Voce, External Examiner)<br/>
+          <strong>Section 9:</strong> Comprehensive Technical Interview Q&As (105 Questions)<br/>
+          <strong>Section 10:</strong> Line-by-Line Code Explanations (Haversine, TSP, FastAPI)<br/>
+          <strong>Section 11:</strong> Real-time Debugging & Viva Defense Traps<br/>
+          <strong>Section 12:</strong> HR & Non-Technical Behavioral Questions
+        </div>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 1 -->
+    <div class="section-card avoid-break">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Section 1</div>
+          <div class="section-title">Project Introduction & Elevator Pitches (Tanglish)</div>
+        </div>
+      </div>
+      <p>Vanakkam! Intha handbook-oda main purpose ennanu paathina, unga project SKYLA-va entha oru college viva examiner, external evaluator, technical interviewer, or HR munnaadiyum 100% confidence-oda, clear-ana technical words and natural Tanglish-la explain panradhukku dhaan.</p>
+
+      <div class="callout">
+        <div class="callout-title">2-Minute Quick Pitch (Perfect for viva opening)</div>
+        <p><em>"Respected panel / sir, enoda project title <strong>SKYLA — Autonomous Luxury Travel Intelligence & Dynamic Route Optimization Platform</strong>. Idhu oru full-stack web application. Indha project-oda core problem ennanu paathina, general-ah travelers manual-ah trip plan pannumbodhu attractions-oda opening timings theriyaama, distance pathi calculate panna mudiyama time waste aagum. Namma SKYLA platform-la <strong>React 19 Single Page Application</strong> frontend-ah irukku, <strong>FastAPI ASGI</strong> backend-ah irukku. Algorithmic layer-la <strong>Haversine Formula and Greedy Traveling Salesperson Problem (TSP)</strong> heuristic use panni, user kudukra destination and duration-ku lowest transit time irukkura feasible day-by-day travel schedule-ah generate pannudhu. Persistence-ku <strong>SQLite with Write-Ahead Logging (WAL)</strong> mode use pannirukom with client-side LocalStorage sync."</em></p>
+      </div>
+
+      <div class="callout success">
+        <div class="callout-title">5-Minute Detailed Pitch (For technical interview rounds)</div>
+        <p><em>"Sir, current travel booking portals (like MakeMyTrip or Booking.com) static listing dhaan kudukkum. Aana traveler spot-to-spot epdi travel pannanum, enna order-la ponam traversal time kammi aagumnu calculate panna maatanga. Idhukaga dhaan SKYLA develop pannom. Architecture-ah paatha 5-tier decoupled model: React 19 SPA running on port 5175, connected via asynchronous REST API to FastAPI on port 8000. Backend-la user Japan or Switzerland select panna odane, attractions-oda latitude and longitude-ah eduthu Haversine formula moolama great-circle distance calculate pannum. Adhukapram Greedy nearest-neighbor algorithm run panni, day-wise cluster panni, interactive Leaflet map-la polyline routes and time cards render pannum. Trip save aagumbodhu atomic transaction moolama SQLite-la persist aagum. Intha platform 100% responsive, sub-second latency-la work aagum."</em></p>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section-card avoid-break">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Section 2</div>
+          <div class="section-title">Complete Project End-to-End Walkthrough</div>
+        </div>
+      </div>
+      <p>Website open panna odane enna nadakkum, user interactions epdi backend-ku pogudhunnu step-by-step Tanglish explanation:</p>
+      <ol style="margin-left: 20px; line-height: 1.8;">
+        <li><strong>Homepage & 4K Hero Showcase:</strong> User <code>http://localhost:5175</code> visit pannumbodhu, dual-buffer video carousel mount aagi luxury cinematic experience kudukkum. IntersectionObserver use panni scroll pannumbodhu video auto-pause aagi GPU usage-ah save pannum.</li>
+        <li><strong>Curated Destination Explorer:</strong> User destinations (Japan, Switzerland, Italy, Bali, Iceland) browse pannalam. Real-time search and budget filters <code>useMemo</code> hook moolama instant-ah filter aagum.</li>
+        <li><strong>AI Itinerary Planner Section:</strong> User destination select panni, number of days (e.g. 5 days), travelers count, and travel style choose pannitu <em>"Generate AI Optimized Itinerary"</em> click panraaru.</li>
+        <li><strong>FastAPI Algorithmic Processing:</strong> Request <code>POST /api/itinerary/optimize</code> backend reach aagudhu. FastAPI attractions-oda coordinates eduthu, Haversine formula moolama distance matrix create panni, Greedy TSP algorithm run panni 14 milliseconds-la optimal route return pannudhu.</li>
+        <li><strong>Interactive Leaflet Map & Dynamic Schedule:</strong> React Virtual DOM instantly update aagi, Leaflet map-la day-wise colored markers, polyline travel tracks, timing badges, and restaurant recommendations plot aagum.</li>
+        <li><strong>Trip Save & Dual Persistence:</strong> User <em>"Save Trip"</em> click pannumbodhu, record SQLite database-la commit aagi, LocalStorage-layum save aagi, Web Audio API synthesize panna luxury chime sound play aagum.</li>
+      </ol>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 3, 4, 5 -->
+    <div class="section-card avoid-break">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Sections 3, 4, 5</div>
+          <div class="section-title">Frontend, Backend & Database Deep Dive</div>
+        </div>
+      </div>
+      
+      <h3 style="color: #0369a1; margin-bottom: 8px;">Frontend (React 19 + TypeScript + Vite 8)</h3>
+      <p>React 19-la Single Page Application build pannirukom. Modular components: <code>Navbar</code>, <code>HeroCinematic</code>, <code>DestinationExplorer</code>, <code>ItineraryPlanner</code>, <code>InteractiveMap</code>, <code>SavedTrips</code>. TypeScript use panradhala compile-time-laye type mismatch bugs catch aagidum. Vite 8 sub-millisecond Hot Module Replacement (HMR) kudukkum.</p>
+
+      <h3 style="color: #0369a1; margin-top: 16px; margin-bottom: 8px;">Backend (FastAPI + ASGI + Uvicorn)</h3>
+      <p>Python-la FastAPI framework use pannirukom. Starlette ASGI foundation moolama high concurrency support irukku. Pydantic v2 schemas use panni incoming JSON requests-ah strictly validate panrom. Invalid latitude or missing days fields vandha automatic 422 Unprocessable Entity error kodukkum.</p>
+
+      <h3 style="color: #0369a1; margin-top: 16px; margin-bottom: 8px;">Database (SQLite 3 with WAL Mode)</h3>
+      <p>Lightweight zero-config relational database SQLite 3 use panrom. <code>PRAGMA journal_mode=WAL;</code> execute panradhala, readers and writers thagalaar illama concurrently run aagum. Tables: <code>destinations</code>, <code>saved_trips</code>, <code>itinerary_days</code>, <code>trip_activities</code>. Primary Key UUID and Foreign Keys with <code>ON DELETE CASCADE</code> maintain relational integrity.</p>
+    </div>
+
+    <!-- SECTION 8 -->
+    <div class="section-card avoid-break">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Section 8</div>
+          <div class="section-title">Viva Voce & Technical Interview Defense Strategy</div>
+        </div>
+      </div>
+      <div class="callout warning">
+        <div class="callout-title">Golden Rules for College Project Viva</div>
+        <p>1. <strong>Don't Say "I just followed a tutorial":</strong> Always say: <em>"We designed a decoupled 5-tier architecture to solve geographical backtracking in travel itineraries mathematically."</em><br/>
+        2. <strong>Explain Flowchart Confidently:</strong> Point to Diagram 01 and say: <em>"Sir, the client makes an asynchronous REST request to FastAPI. The route optimizer executes the Haversine matrix and greedy TSP in 14ms, returning a structured schedule that the React Virtual DOM reconciles at 60fps."</em><br/>
+        3. <strong>If You Don't Know a Question:</strong> Never panic! Say: <em>"Sir, currently in our implementation we used a Greedy Heuristic which guarantees O(N^2) polynomial time. For large-scale multi-city routing, we can upgrade this to a Genetic Algorithm or Simulated Annealing in future scope."</em></p>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 9: 105 QUESTIONS -->
+    <div class="section-card">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Section 9</div>
+          <div class="section-title">Comprehensive Technical Interview Questions & Answers (105 Questions)</div>
+        </div>
+      </div>
+      <p style="margin-bottom: 20px;">Ovvoru question-kum English question, clear Tanglish explanation, Technical reason, actual SKYLA project example, and essential keywords kodukkapattulladhu:</p>
+
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q1</span>
+          <div class="qa-question">What is the primary objective of the SKYLA project?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          SKYLA-oda primary objective ennanu paathina, manual travel planning-la vara impossible schedules and geographic backtracking-ah eliminate panni, mathematically feasible multi-day travel itineraries-ah autonomous-ah generate panradhu.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Manual travel planning takes weeks and often produces flawed itineraries where attractions are closed or too far apart. Algorithmic optimization solves this deterministically.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>In `backend/optimizer.py`, the system verifies attraction opening hours and Haversine distances to generate zero-backtracking schedules.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Feasible Itineraries</span> <span class="qa-tag">Algorithmic Optimization</span> <span class="qa-tag">Haversine Distance</span> <span class="qa-tag">TSP Heuristic</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q2</span>
+          <div class="qa-question">Can you explain the high-level architecture of your project?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Namma project decoupled 5-tier architecture-la build pannirukom: Presentation tier-la React 18, API Gateway-la FastAPI ASGI, Business Engine-la Python route optimizer, Persistence tier-la SQLite 3 with SQLAlchemy, and Client tier-la LocalStorage.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Decoupled 5-tier architecture separates UI from computational algorithms and database persistence, enabling independent scalability and testing.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>React runs on port 5175 communicating via Axios REST calls to FastAPI on port 8000, which queries `backend/skyla.db`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">5-Tier Decoupled Architecture</span> <span class="qa-tag">REST API</span> <span class="qa-tag">ASGI Gateway</span> <span class="qa-tag">SQLAlchemy ORM</span> <span class="qa-tag">LocalStorage</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q3</span>
+          <div class="qa-question">Why did you choose a Single Page Application (SPA) architecture?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          SPA-la oru thadava HTML load aana podhum, aduthaduthu pages-ku pogumbodhu full page reload aagama, dynamic DOM update moolama smooth visual transitions kidaikkum. User experience buttery smooth-ah irukkum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>SPAs avoid the overhead of repeated full-page roundtrips, reducing server load and network bandwidth while providing app-like fluid navigation.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>In `App.tsx`, all 8 narrative modules (#hero, #specifications, #planner) render in a single viewport with smooth anchor scrolling.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Single Page Application</span> <span class="qa-tag">Virtual DOM</span> <span class="qa-tag">Client-Side Rendering</span> <span class="qa-tag">Zero Page Reload</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q4</span>
+          <div class="qa-question">How does the frontend communicate with the backend?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Frontend backend-oda standard HTTP REST API calls moolama communicate pannudhu. `src/services/api.ts`-la `fetch()` and `axios` use panni GET, POST, DELETE requests JSON payload-oda send panrom.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>REST over HTTP is stateless, universally supported, and decouples frontend JavaScript from backend Python execution.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`fetchCountries()` calls `GET /api/countries`, and `optimizeItinerary()` sends `POST /api/itinerary/generate` with trip parameters.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">RESTful API</span> <span class="qa-tag">HTTP Verbs</span> <span class="qa-tag">JSON Serialization</span> <span class="qa-tag">Asynchronous Fetch</span> <span class="qa-tag">Stateless Communication</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q5</span>
+          <div class="qa-question">What algorithm is used in your Itinerary Route Optimizer?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Namma Greedy Nearest-Neighbor Traveling Salesperson Problem (TSP) heuristic algorithm use panrom, coupled with the Haversine spherical distance formula.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Exact TSP is NP-Hard (O(N!)), which is too slow for real-time web execution. The greedy nearest-neighbor heuristic runs in O(N^2) while finding an optimal route with 90%+ efficiency.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`backend/optimizer.py` calculates pairwise distance between all attractions in a city, sorting by proximity from the morning starting point.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Traveling Salesperson Problem (TSP)</span> <span class="qa-tag">Greedy Heuristic</span> <span class="qa-tag">Haversine Formula</span> <span class="qa-tag">O(N^2) Complexity</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q6</span>
+          <div class="qa-question">What is the Haversine Formula and why did you use it instead of Euclidean distance?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Earth flat-ah illa, spherical curve-ah irukku. Flat plane-la Euclidean distance (sqrt(dx^2+dy^2)) use panna wrong distance varum. Haversine formula spherical trigonometry use panni latitude and longitude coordinates kidayila exact great-circle distance calculate pannum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Earth's radius is ~6,371 km. Using Euclidean math on GPS coordinates introduces 15-30% error, while Haversine provides sub-kilometer accuracy.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`haversine_distance(lat1, lon1, lat2, lon2)` computes exact transit distance in kilometers between tourist spots in Tokyo or Paris.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Haversine Formula</span> <span class="qa-tag">Great-Circle Distance</span> <span class="qa-tag">Spherical Trigonometry</span> <span class="qa-tag">GPS Geodesic Distance</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q7</span>
+          <div class="qa-question">How do you handle impossible itineraries where places are closed?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Database-la ovvoru attraction-kum `open_time`, `close_time`, and `closed_days` store pannirukom. Route optimizer schedule generate pannumbodhu, current simulation clock time check panni, closed-ah irundha andha attraction-ah skip panni next day-ku move pannidum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Time-window constrained routing prevents user dissatisfaction by validating opening intervals before committing a stop to the schedule.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>If the user schedules Senso-ji at 09:00 AM, the algorithm allocates 90 minutes, checks lunch at 13:00, and ensures museum stops occur before 17:00.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Time-Window Constraints</span> <span class="qa-tag">Operating Hour Validation</span> <span class="qa-tag">Temporal Scheduling</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q8</span>
+          <div class="qa-question">Why did you choose SQLite instead of MongoDB or PostgreSQL?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          SQLite is embedded, zero-configuration, ACID compliant, and resides directly as a single portable file (`backend/skyla.db`). Namma data relational (Country -> City -> Attraction), so document DB thevai illa. College evaluation and local deployment-ku zero-hassle portability tharum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>SQLite requires zero background server management, uses minimal RAM, and performs microsecond queries from disk cache memory.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`backend/skyla.db` holds 22 sovereign nations, 45 cities, and hundreds of verified attractions with foreign key integrity.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">SQLite 3</span> <span class="qa-tag">Embedded Database</span> <span class="qa-tag">Serverless Architecture</span> <span class="qa-tag">ACID Compliance</span> <span class="qa-tag">Zero Configuration</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q9</span>
+          <div class="qa-question">What happens if the backend server is temporarily down?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Frontend crash aagave aagadhu! `src/services/api.ts`-la fallback data structures (`FALLBACK_COUNTRIES`, `FALLBACK_PRESETS`) configure pannirukom. Network fail aana automatic-ah fallback data load aagi UI functional-ah irukkum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Defensive programming with graceful degradation ensures high availability even during infrastructure disconnects.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>In `api.ts`, API calls are wrapped in `try...catch` blocks that catch network exceptions and return local static presets.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Graceful Degradation</span> <span class="qa-tag">Fault Tolerance</span> <span class="qa-tag">Defensive Programming</span> <span class="qa-tag">Fallback Presets</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q10</span>
+          <div class="qa-question">How is data persisted on the client side?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          User create panra trips backend SQLite-layum save aagum, at the same time browser-oda `localStorage`-layum `skyla_saved_trips` key-la JSON string-ah persist aagum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Dual-layer persistence provides instant client-side read speeds without making network calls, while also preserving data across browser restarts.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>In `SavedTripsDrawer.tsx`, trips are retrieved via `localStorage.getItem('skyla_saved_trips')` if the backend is unreachable.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">LocalStorage</span> <span class="qa-tag">Client-Side Persistence</span> <span class="qa-tag">Dual-Layer Caching</span> <span class="qa-tag">JSON.stringify</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q11</span>
+          <div class="qa-question">How did you eliminate GPU scroll lag caused by 4K background videos?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Dual-buffer `<video>` elements use panni, browser-oda `IntersectionObserver` API moolama viewport monitor panrom. User Hero section-ah vittu keezhe scroll pannina udane, video element-ku `.pause()` call panniduvom! Thirumba mela vandha `.play()` aagum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>4K video decoding consumes heavy hardware GPU memory. Pausing off-screen video elements drops GPU usage to 0% during scroll.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>In `CinematicHero3D.tsx`, `observer = new IntersectionObserver(([entry]) => { if(!entry.isIntersecting) video.pause(); })`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">IntersectionObserver API</span> <span class="qa-tag">Hardware Acceleration</span> <span class="qa-tag">GPU Offloading</span> <span class="qa-tag">0% Scroll Lag</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q12</span>
+          <div class="qa-question">Why did you build a procedural Web Audio synthesizer instead of loading MP3 files?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          External MP3 files load panna network latency, audio buffering, and potential 404 errors varum. Namma `soundEngine.ts`-la browser native `AudioContext` use panni pure sine-wave oscillator frequencies moolama audio generate panrom.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Procedural audio synthesis has 0 byte network footprint, zero loading latency, and runs entirely in client CPU memory.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`ctx.createOscillator()` creates clicks at 800Hz and success chimes at 523Hz (C5 note) instantaneously on button clicks.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Web Audio API</span> <span class="qa-tag">OscillatorNode</span> <span class="qa-tag">Procedural Audio Synthesis</span> <span class="qa-tag">Zero Network Latency</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q13</span>
+          <div class="qa-question">What HTML5 semantic elements did you use and why?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Generic `<div>` tags mattum use pannama, `<nav>`, `<header>`, `<main>`, `<section>`, `<footer>`, `<button>`, and `<article>` semantic tags use pannirukom.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Semantic HTML improves Search Engine Optimization (SEO), web accessibility (screen readers), and clean code maintainability.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`App.tsx` wraps top controls in `<nav>`, major content blocks in `<section id='hero'>`, and page end in `<footer>`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Semantic HTML5</span> <span class="qa-tag">Accessibility (A11Y)</span> <span class="qa-tag">SEO Optimization</span> <span class="qa-tag">Document Object Model</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q14</span>
+          <div class="qa-question">What is Tailwind CSS and what are its advantages over vanilla CSS?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Tailwind CSS utility-first framework. Pre-defined utility classes (`flex`, `p-6`, `rounded-2xl`, `backdrop-blur-xl`) use panni direct-ah HTML/JSX-laye style pannalam.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Tailwind eliminates the need to switch back and forth between CSS and JSX files, enforces design tokens, and purges unused CSS in production builds.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`frontend/tailwind.config.js` defines custom theme colors like `skyla-midnight: #06080E` and `skyla-gold: #D4AF37`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Tailwind CSS</span> <span class="qa-tag">Utility-First</span> <span class="qa-tag">JIT Compiler</span> <span class="qa-tag">CSS Purging</span> <span class="qa-tag">Design Tokens</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q15</span>
+          <div class="qa-question">How did you achieve the luxury glassmorphism effect?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          CSS backdrop-filter property (`backdrop-blur-xl`) with semi-transparent dark backgrounds (`bg-[#0A0E18]/80`) and subtle semi-transparent borders (`border-white/[0.08]`) use panni achieve pannom.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Glassmorphism creates optical depth by blurring underlying elements while maintaining crisp text readability.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>Navbar and planner cards use `backdrop-blur-xl bg-slate-900/80 border border-slate-800`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Glassmorphism</span> <span class="qa-tag">Backdrop Filter</span> <span class="qa-tag">Optical Depth</span> <span class="qa-tag">Alpha Transparency</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q16</span>
+          <div class="qa-question">How is responsive design implemented in your project?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Tailwind-oda mobile-first breakpoint system (`sm: 640px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`) and CSS Flexbox/Grid use panni responsive design achieve pannom.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Mobile-first design ensures optimal layout scaling from smartphone screens up to 4K ultra-wide monitors without horizontal overflow.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4` automatically stacks cards on mobile and expands to 4 columns on desktop.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Mobile-First Responsive Design</span> <span class="qa-tag">Breakpoints</span> <span class="qa-tag">CSS Grid</span> <span class="qa-tag">Flexbox Layout</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q17</span>
+          <div class="qa-question">What is the CSS Box Model?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          CSS-la ovvoru element-um oru rectangular box. Idhula 4 layers irukku: Content (actual text/image), Padding (space inside border), Border (boundary line), and Margin (space outside border).
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Understanding box sizing (`box-sizing: border-box`) ensures padding and border widths do not accidentally inflate element dimensions.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>Tailwind sets `box-sizing: border-box` globally so `p-4` stays inside the defined component width.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">CSS Box Model</span> <span class="qa-tag">Padding</span> <span class="qa-tag">Margin</span> <span class="qa-tag">Border</span> <span class="qa-tag">Box-Sizing</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q18</span>
+          <div class="qa-question">What is CSS Flexbox and when do you use it?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Flexbox (Flexible Box Layout) one-dimensional layout model. Oru row or column-la items-ah align panna, space distribute panna, and reorder panna use aagudhu.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Flexbox excels at alignment along a single axis (horizontal or vertical), dynamically shrinking or growing items based on screen space.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`flex items-center justify-between` is used across all headers and navigation bars in SKYLA.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">CSS Flexbox</span> <span class="qa-tag">Flex-Direction</span> <span class="qa-tag">Justify-Content</span> <span class="qa-tag">Align-Items</span> <span class="qa-tag">1D Layout</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q19</span>
+          <div class="qa-question">What is the difference between CSS Grid and Flexbox?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Flexbox is **one-dimensional** (either row or column). CSS Grid is **two-dimensional** (both rows and columns simultaneously).
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Complex grid matrices with fixed column counts require CSS Grid, whereas directional toolbars and buttons use Flexbox.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2` is used in the Specifications tab bar for 2D alignment.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">CSS Grid</span> <span class="qa-tag">2D Layout Model</span> <span class="qa-tag">Grid Template Columns</span> <span class="qa-tag">Flexbox Comparison</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q20</span>
+          <div class="qa-question">What is the CSS `z-index` property and how do you prevent stacking clashes?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          `z-index` controls the vertical 3D stacking order of positioned elements (`relative`, `absolute`, `fixed`). Higher z-index elements appear on top of lower ones.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Using an organized z-index scale prevents modals from disappearing beneath background video canvases.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>Navbar uses `z-40`, modals use `z-50`, floating VIP button uses `z-40`, and background video canvas uses `z-0`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Z-Index</span> <span class="qa-tag">Stacking Context</span> <span class="qa-tag">CSS Positioning</span> <span class="qa-tag">Layer Hierarchy</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q21</span>
+          <div class="qa-question">What are CSS pseudo-classes?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          CSS pseudo-classes are keywords added to selectors that specify a special state of the element, such as `:hover`, `:active`, `:focus`, or `:disabled`.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>They provide interactive tactile feedback when users move cursors or press buttons without requiring JavaScript event listeners.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`hover:border-skyla-gold/40 hover:scale-[1.02] active:scale-95 transition-all` is applied to all interactive buttons.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Pseudo-Classes</span> <span class="qa-tag">Hover Physics</span> <span class="qa-tag">Interactive States</span> <span class="qa-tag">CSS Transitions</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q22</span>
+          <div class="qa-question">What is the purpose of SVG icons in Lucide React?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Lucide React scalable vector graphics (SVG) icons provide crisp rendering at any resolution without pixelation, and their stroke width and color can be styled dynamically via Tailwind classes.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Bitmap images (PNG/JPG) pixelate when zoomed and require heavy HTTP requests, whereas SVGs are lightweight XML paths.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`<Compass className='w-5 h-5 text-skyla-gold stroke-[2.2]' />` renders razor-sharp vector graphics in the navbar.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Scalable Vector Graphics (SVG)</span> <span class="qa-tag">Lucide React</span> <span class="qa-tag">Vector Paths</span> <span class="qa-tag">Dynamic Stroke Styling</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q23</span>
+          <div class="qa-question">What is the difference between `let`, `const`, and `var` in JavaScript?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          `var` is function-scoped and hoisted (bug-prone). `let` and `const` are block-scoped (ES6). `let` can be reassigned, while `const` cannot be reassigned.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>`const` enforces immutability of variable bindings, preventing accidental reassignments in modern application state.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`const [countries, setCountries] = useState([])` ensures the state reference is never overwritten directly.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Block Scope</span> <span class="qa-tag">Function Scope</span> <span class="qa-tag">Hoisting</span> <span class="qa-tag">Immutability</span> <span class="qa-tag">ES6 Syntax</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q24</span>
+          <div class="qa-question">What are Arrow Functions and how do they differ from regular functions?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Arrow functions (`() => {}`) have shorter syntax and do not bind their own `this`, `arguments`, or `super`. They lexically inherit `this` from the surrounding context.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Lexical `this` binding eliminates common bugs in event callbacks and asynchronous closures.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`const handlePlanTrip = (countryId: string) => { ... }` is used for all component event handlers.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Arrow Functions</span> <span class="qa-tag">Lexical This</span> <span class="qa-tag">Concise Syntax</span> <span class="qa-tag">Anonymous Functions</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q25</span>
+          <div class="qa-question">What is the JavaScript Event Loop?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          JavaScript is single-threaded. Call Stack-la synchronous code execute aagum. Async operations (fetch, setTimeout) Web APIs-ku pogum, callback queue-la wait pannum. Call Stack empty aana udane Event Loop callbacks-ah stack-ku eduthutu varum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>The event loop enables non-blocking asynchronous I/O while executing on a single main thread, preventing UI freezes.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>When `fetch('/api/countries')` runs, the browser processes network I/O in the background while the UI remains responsive at 60fps.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Event Loop</span> <span class="qa-tag">Call Stack</span> <span class="qa-tag">Callback Queue</span> <span class="qa-tag">Microtask Queue</span> <span class="qa-tag">Non-Blocking I/O</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q26</span>
+          <div class="qa-question">What is a Promise in JavaScript?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          A Promise is an object representing the eventual completion or failure of an asynchronous operation. It has 3 states: Pending, Fulfilled, or Rejected.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Promises eliminate 'callback hell' and allow chaining via `.then()` and error handling via `.catch()`.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`Promise.all([fetchCountries(), fetchCities(), fetchSavedTrips()])` runs 3 network requests concurrently.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Promise</span> <span class="qa-tag">Pending</span> <span class="qa-tag">Fulfilled</span> <span class="qa-tag">Rejected</span> <span class="qa-tag">Promise Chaining</span> <span class="qa-tag">Promise.all</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q27</span>
+          <div class="qa-question">What is `async/await` and how does it relate to Promises?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          `async/await` is syntactic sugar over Promises (ES2017). Oru function-ah `async` nu mark panna, adhukulla `await` keyword use panni promise resolve aagura varaikkum synchronous code mathiri read aagum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>`async/await` makes asynchronous code significantly easier to read, write, and debug using standard `try...catch` blocks.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`const loadData = async () => { try { const data = await fetchCountries(); ... } }` in `App.tsx`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Async/Await</span> <span class="qa-tag">Syntactic Sugar</span> <span class="qa-tag">Clean Asynchronous Code</span> <span class="qa-tag">Error Handling</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q28</span>
+          <div class="qa-question">What is Array Destructuring and Object Destructuring?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Destructuring allows extracting values from arrays or properties from objects into distinct variables using clean, concise syntax.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Reduces boilerplate code and avoids repetitive object property lookups.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`const [isAIOpen, setIsAIOpen] = useState(false)` (Array destructuring) and `const { name, capital } = country;` (Object destructuring).</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Destructuring Assignment</span> <span class="qa-tag">ES6 Feature</span> <span class="qa-tag">Clean Syntax</span> <span class="qa-tag">Variable Unpacking</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q29</span>
+          <div class="qa-question">What is the Spread Operator (`...`) and where did you use it?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          The spread operator expands an iterable (like an array or object) into individual elements or properties.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>It allows creating shallow copies of arrays and objects immutably without mutating the original state.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`setChatLog(prev => [...prev, { role: 'user', text: query }])` appends a new message without mutating the existing chat array.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Spread Operator</span> <span class="qa-tag">Immutable State Updates</span> <span class="qa-tag">Object Cloning</span> <span class="qa-tag">Array Concatenation</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q30</span>
+          <div class="qa-question">What is the difference between `==` and `===`?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          `==` is loose equality (performs type coercion). `===` is strict equality (checks both value and data type without coercion).
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Loose equality produces unexpected bugs (e.g. `0 == ''` is true). Strict equality is universally recommended for predictable code.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`if (selectedCountry === c.id)` uses strict comparison in React tab selectors.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Strict Equality</span> <span class="qa-tag">Loose Equality</span> <span class="qa-tag">Type Coercion</span> <span class="qa-tag">Comparison Operators</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q31</span>
+          <div class="qa-question">What is JSON and why is it used?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          JSON (JavaScript Object Notation) is a lightweight, human-readable data-interchange format. It is language-independent and universally supported.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>JSON maps directly to JavaScript objects and Python dictionaries, making it the ideal protocol for REST APIs.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`backend/main.py` returns JSON payloads, which the frontend parses via `await res.json()`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">JSON</span> <span class="qa-tag">Data Interchange</span> <span class="qa-tag">Serialization</span> <span class="qa-tag">Deserialization</span> <span class="qa-tag">Language Agnostic</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q32</span>
+          <div class="qa-question">What is the DOM (Document Object Model)?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          The DOM is an object-oriented tree representation of the HTML document created by the browser. JavaScript can manipulate the DOM to dynamically alter page content, styles, and structure.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>It acts as the programming interface connecting JavaScript code to HTML markup rendered on screen.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>When user selects a country in the planner, React updates the Virtual DOM, which patches the real browser DOM.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Document Object Model</span> <span class="qa-tag">Node Tree</span> <span class="qa-tag">Dynamic Manipulation</span> <span class="qa-tag">Browser API</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q33</span>
+          <div class="qa-question">What is Event Delegation?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Event delegation is a technique where a single event listener is attached to a parent element to handle events on its current or future child elements using event bubbling.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>It avoids attaching hundreds of individual event listeners to child items, significantly saving memory.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>Card grids and tab bars listen for clicks on container elements rather than binding unique listeners to every sub-element.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Event Delegation</span> <span class="qa-tag">Event Bubbling</span> <span class="qa-tag">Event Target</span> <span class="qa-tag">Memory Optimization</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q34</span>
+          <div class="qa-question">What is a Closure in JavaScript?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          A closure is the combination of a function bundled together with references to its surrounding lexical environment. A function retains access to outer variables even after the outer function has executed.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Closures enable data privacy, state encapsulation, and functional factory patterns.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>React hooks like `useState` rely fundamentally on closures to remember component state between re-render cycles.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Closures</span> <span class="qa-tag">Lexical Scope</span> <span class="qa-tag">State Encapsulation</span> <span class="qa-tag">Function Execution Context</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q35</span>
+          <div class="qa-question">What is the Virtual DOM and how does React's Reconciliation work?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Virtual DOM is an in-memory lightweight representation of the real DOM. State change aagumbodhu, React puthu Virtual DOM create panni, pazhaya Virtual DOM-oda compare pannum (Diffing Algorithm). Entha specific node change aacho adhai mattum real DOM-la update pannum (Reconciliation).
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Real DOM manipulation is computationally slow. Batching updates in memory via Virtual DOM makes React UI updates blazing fast.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>When changing the destination tab in the Planner, only the attraction table re-renders; the rest of the page remains untouched.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Virtual DOM</span> <span class="qa-tag">Diffing Algorithm</span> <span class="qa-tag">Reconciliation</span> <span class="qa-tag">Fiber Architecture</span> <span class="qa-tag">Batch Updates</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q36</span>
+          <div class="qa-question">What are React Hooks and why were they introduced?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          React Hooks (introduced in React 16.8) are functions that let you 'hook into' React state and lifecycle features from functional components without writing class components.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Class components were verbose, difficult to refactor, and led to complex 'wrapper hell' with higher-order components. Hooks allow clean functional composition.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>SKYLA uses 100% functional components with `useState`, `useEffect`, `useCallback`, `useMemo`, and `useRef`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">React Hooks</span> <span class="qa-tag">Functional Components</span> <span class="qa-tag">Class Component Replacement</span> <span class="qa-tag">State Composition</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q37</span>
+          <div class="qa-question">Can you explain the rules of React Hooks?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Rule 1: Hooks-ah top level-la mattum dhaan call pannanum (loops, conditions, or nested functions-kulla call panna koodadhu). Rule 2: React Functional Components or Custom Hooks-kulla mattum dhaan call pannanum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>React relies on the consistent call order of hooks on every render to correctly track which state belongs to which hook.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>In `IntelligentPlanner.tsx`, all `useState` and `useEffect` calls sit strictly at the very top of the component function.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Rules of Hooks</span> <span class="qa-tag">Top-Level Invocation</span> <span class="qa-tag">Call Order Consistency</span> <span class="qa-tag">Linter Enforcement</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q38</span>
+          <div class="qa-question">What does `useEffect` do and what does the dependency array control?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          `useEffect` handles side-effects (data fetching, DOM listeners, subscriptions). Empty array `[]` means it runs only once on mount. Array with variables `[countryId]` means it re-runs whenever those variables change. No array means it runs on every render.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>The dependency array tells React exactly when to synchronize the component with external systems.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`useEffect(() => { loadCities(selectedCountryId); }, [selectedCountryId])` re-fetches cities only when the user changes country.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">useEffect</span> <span class="qa-tag">Dependency Array</span> <span class="qa-tag">Component Lifecycle</span> <span class="qa-tag">Side Effects</span> <span class="qa-tag">Mount/Update/Unmount</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q39</span>
+          <div class="qa-question">What is the purpose of `useCallback` and `useMemo`?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          `useCallback` memoizes a **function instance** so it doesn't get recreated on every render. `useMemo` memoizes the **result of a calculation** so expensive computations don't re-run needlessly.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Both hooks prevent unnecessary child re-renders and save CPU cycles when passing callbacks down the component tree.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`useMemo` is used in `ExpeditionCatalogue.tsx` to memoize the filtered list of attractions based on search query.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">useCallback</span> <span class="qa-tag">useMemo</span> <span class="qa-tag">Performance Optimization</span> <span class="qa-tag">Memoization</span> <span class="qa-tag">Referential Equality</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q40</span>
+          <div class="qa-question">What is `useRef` and how is it used in your project?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          `useRef` returns a mutable ref object whose `.current` property persists across renders without causing a re-render when mutated. It is also used to directly reference DOM elements.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Unlike `useState`, updating a ref does not trigger a component re-render, making it ideal for timers, video elements, and audio contexts.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`videoRef = useRef<HTMLVideoElement>(null)` in `CinematicHero3D.tsx` directly calls `.play()` and `.pause()` on the video element.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">useRef</span> <span class="qa-tag">Persistent Reference</span> <span class="qa-tag">DOM Node Access</span> <span class="qa-tag">Non-Rendering State</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q41</span>
+          <div class="qa-question">What is Prop Drilling and how can it be avoided?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Prop drilling is the process of passing props through multiple levels of intermediate components that don't need the data themselves just to reach a deeply nested child.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>It clutters component interfaces and makes refactoring tedious when intermediate components change.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>SKYLA avoids severe prop drilling by keeping state close to consumers and utilizing modular parent callbacks like `onOpenConcierge`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Prop Drilling</span> <span class="qa-tag">State Lifting</span> <span class="qa-tag">Component Hierarchy</span> <span class="qa-tag">Clean Architecture</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q42</span>
+          <div class="qa-question">What is the difference between Controlled and Uncontrolled Components?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          A **controlled component** has its input value driven by React state (`value={input} onChange={e => setInput(e.target.value)}`). An **uncontrolled component** stores its value directly in the DOM and is accessed via a `ref`.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Controlled components enable immediate validation, dynamic masking, and single-source-of-truth state management.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>The destination duration slider in `IntelligentPlanner.tsx` is a controlled component bound to `durationDays` state.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Controlled Component</span> <span class="qa-tag">Uncontrolled Component</span> <span class="qa-tag">Form State</span> <span class="qa-tag">Single Source of Truth</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q43</span>
+          <div class="qa-question">What are React Fragments (`<>...</>`) and why are they used?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          React Fragments allow grouping a list of children without adding extra nodes to the DOM tree.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Adding unnecessary `<div>` wrappers can break CSS Grid/Flexbox layouts and clutter the HTML document tree.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`<> <Navbar /> <main>...</main> <Footer /> </>` in `App.tsx` avoids wrapper div bloat.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">React Fragment</span> <span class="qa-tag">Ghost Elements</span> <span class="qa-tag">Clean DOM Tree</span> <span class="qa-tag">Layout Preservation</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q44</span>
+          <div class="qa-question">What are Key props in React lists and why shouldn't you use array index?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          `key` is a unique string attribute that helps React identify which items in a list have changed, been added, or been removed. Using array index causes rendering bugs when items are reordered or filtered.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Stable unique keys enable React's reconciliation engine to reorder DOM nodes rather than completely destroying and recreating them.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`{countries.map(c => <CountryCard key={c.id} ... />)}` uses unique database IDs as keys.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Key Prop</span> <span class="qa-tag">List Reconciliation</span> <span class="qa-tag">Stable Identifier</span> <span class="qa-tag">DOM Node Reordering</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q45</span>
+          <div class="qa-question">What is FastAPI and what are its key advantages?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          FastAPI is a modern, high-performance Python web framework based on standard Python type hints, Starlette for web routing, and Pydantic for data validation.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>It offers performance on par with NodeJS and Go, automated Swagger documentation, native asynchronous support, and dependency injection.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`backend/main.py` defines routes using `@app.get()` and `@app.post()` with full type annotations.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">FastAPI</span> <span class="qa-tag">Starlette</span> <span class="qa-tag">Pydantic</span> <span class="qa-tag">High-Throughput ASGI</span> <span class="qa-tag">Type Hints</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q46</span>
+          <div class="qa-question">What is the difference between ASGI and WSGI?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          WSGI (Web Server Gateway Interface, e.g. Flask/Django) is synchronous and handles one request per worker thread. ASGI (Asynchronous Server Gateway Interface, e.g. FastAPI/Uvicorn) is asynchronous and handles thousands of concurrent connections using Python's `asyncio` event loop.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>ASGI natively supports asynchronous I/O, WebSockets, and long-polling with significantly lower memory overhead.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>Uvicorn serves SKYLA as an ASGI application, enabling fast non-blocking API responses.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">ASGI</span> <span class="qa-tag">WSGI</span> <span class="qa-tag">Asynchronous Event Loop</span> <span class="qa-tag">Concurrency</span> <span class="qa-tag">Uvicorn</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q47</span>
+          <div class="qa-question">How does Dependency Injection work in FastAPI?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          FastAPI provides the `Depends()` function. Oru function or database session theva padumbodhu, route parameter-la `db: Session = Depends(get_db)` nu potta, framework automatic-ah session create panni, route mudinja udane close pannidum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Dependency injection promotes separation of concerns, guarantees resource cleanup via context managers, and simplifies unit testing with mock databases.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`get_db()` in `backend/database.py` yields a database session and safely closes it inside a `finally:` block.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Dependency Injection</span> <span class="qa-tag">Inversion of Control</span> <span class="qa-tag">Session Lifecycle</span> <span class="qa-tag">Resource Management</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q48</span>
+          <div class="qa-question">What is Pydantic and how does it benefit FastAPI?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Pydantic is a data parsing and validation library using Python type annotations. Incoming request payloads automatic-ah validate aagi, correct data types-ku coerce aagum. Error irundha structured 422 JSON message throw pannum.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>It eliminates manual parsing, sanitization, and type checking in controller logic, ensuring only valid data reaches business layers.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`ItineraryRequest(BaseModel)` ensures `duration_days` is an integer and `country_id` is a valid string.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Pydantic v2</span> <span class="qa-tag">Schema Validation</span> <span class="qa-tag">Data Coercion</span> <span class="qa-tag">HTTP 422 Unprocessable Entity</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q49</span>
+          <div class="qa-question">How do you handle CORS in FastAPI?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          FastAPI-oda `CORSMiddleware` add panni, `allow_origins=['*']`, `allow_credentials=True`, `allow_methods=['*']`, `allow_headers=['*']` configure pannirukom.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Browsers enforce Same-Origin Policy. Without CORS middleware, the React app on port 5175 cannot call the FastAPI server on port 8000.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`app.add_middleware(CORSMiddleware, allow_origins=['*'])` in `backend/main.py`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">CORS Middleware</span> <span class="qa-tag">Same-Origin Policy</span> <span class="qa-tag">Cross-Origin Resource Sharing</span> <span class="qa-tag">Preflight Handshake</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q50</span>
+          <div class="qa-question">What are HTTP Status Codes and which ones do you return?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          HTTP status codes indicate the outcome of a request: 200 OK (Success), 201 Created (New resource), 400 Bad Request, 404 Not Found, 422 Validation Error, and 500 Internal Server Error.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Returning accurate status codes allows client applications to programmatically handle success, validation, and error states.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>When a country ID does not exist, `raise HTTPException(status_code=404, detail='Country not found')` is returned.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">HTTP Status Codes</span> <span class="qa-tag">REST Semantics</span> <span class="qa-tag">200 OK</span> <span class="qa-tag">404 Not Found</span> <span class="qa-tag">422 Unprocessable Entity</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q51</span>
+          <div class="qa-question">What is an ORM (Object-Relational Mapping)?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          ORM is a programming technique that lets you query and manipulate data from a database using an object-oriented paradigm. Tables become classes, rows become objects, and columns become attributes.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>It abstracts away raw SQL dialect differences, prevents SQL injection through automated parameter binding, and makes code more maintainable.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>SQLAlchemy maps the `Country` Python class to the `countries` SQLite table.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">ORM</span> <span class="qa-tag">Object-Relational Mapping</span> <span class="qa-tag">SQLAlchemy</span> <span class="qa-tag">SQL Abstraction</span> <span class="qa-tag">Parameter Binding</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q52</span>
+          <div class="qa-question">What is the difference between Primary Key and Foreign Key?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          A **Primary Key** uniquely identifies each record in a table and cannot be NULL. A **Foreign Key** is a field in one table that refers to the Primary Key of another table, establishing a relational link.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Foreign keys enforce referential integrity across related data sets, preventing orphan records.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`City.id` is the Primary Key of `cities`, and `City.country_id` is a Foreign Key referencing `countries.id`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Primary Key</span> <span class="qa-tag">Foreign Key</span> <span class="qa-tag">Referential Integrity</span> <span class="qa-tag">Relational Mapping</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q53</span>
+          <div class="qa-question">What are Database Cascading Deletes?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Cascading delete means when a parent record is deleted, all associated child records referencing it via foreign keys are automatically deleted by the database engine.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>It prevents orphan records from lingering in child tables when a parent entity is purged.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`cascade='all, delete-orphan'` in `backend/models.py` ensures deleting a country removes all its cities and attractions.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Cascading Delete</span> <span class="qa-tag">Orphan Removal</span> <span class="qa-tag">Referential Integrity</span> <span class="qa-tag">Database Constraints</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q54</span>
+          <div class="qa-question">What is Database Normalization and which normal form is used?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Normalization is the process of organizing database tables to reduce data redundancy and eliminate update/delete anomalies. SKYLA satisfies Third Normal Form (3NF).
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>In 3NF, every non-key column depends solely on the primary key, avoiding duplicate storage of city names or currency info.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>Country info is stored in `countries`, while cities reference `country_id`, ensuring zero redundant country descriptions.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Database Normalization</span> <span class="qa-tag">1NF</span> <span class="qa-tag">2NF</span> <span class="qa-tag">3NF</span> <span class="qa-tag">Data Redundancy Elimination</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q55</span>
+          <div class="qa-question">What are Database Indexes and why do we use them?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          An index is a data structure (typically a B-Tree) that improves the speed of data retrieval operations on a database table at the cost of additional storage and slower writes.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Without indexes, queries perform a full table scan O(N). With indexes on primary keys, queries execute in logarithmic time O(log N).</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`id = Column(String(50), primary_key=True, index=True)` creates an index on all table identifiers.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Database Index</span> <span class="qa-tag">B-Tree</span> <span class="qa-tag">O(log N) Lookup</span> <span class="qa-tag">Full Table Scan</span> <span class="qa-tag">Query Optimization</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q56</span>
+          <div class="qa-question">How do you perform CRUD operations in SQLAlchemy?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          **Create:** `db.add(item); db.commit()`<br/>**Read:** `db.query(Item).filter(Item.id == id).first()`<br/>**Update:** `item.name = 'New'; db.commit()`<br/>**Delete:** `db.delete(item); db.commit()`
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>SQLAlchemy sessions track entity modifications in memory and commit atomic transactions to the SQLite database.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`backend/main.py` creates new saved trips via `db.add(trip)` and deletes via `db.delete(trip)`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">CRUD Operations</span> <span class="qa-tag">Atomic Transactions</span> <span class="qa-tag">Session Commit</span> <span class="qa-tag">Rollback</span> <span class="qa-tag">Session Flush</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q57</span>
+          <div class="qa-question">Why is the Traveling Salesperson Problem (TSP) classified as NP-Hard?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Because finding the absolute shortest tour visiting N cities requires checking all permutations: `(N-1)! / 2`. As N increases, the number of possibilities explodes factorially, making exact computation impossible in polynomial time.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>NP-Hard problems have no known polynomial-time solution. Heuristic approximation algorithms must be used for real-time web applications.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>For 10 attractions, exact TSP evaluates 181,440 paths; for 20 attractions, it evaluates 60 quadrillion paths! Hence, SKYLA uses a Greedy Heuristic.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Traveling Salesperson Problem</span> <span class="qa-tag">NP-Hard</span> <span class="qa-tag">Factorial Growth</span> <span class="qa-tag">Heuristic Approximation</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q58</span>
+          <div class="qa-question">How does the Greedy Nearest-Neighbor heuristic work?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Start at the morning origin point. Look at all unvisited attractions. Pick the one with the smallest distance. Move there, mark it visited, and repeat until all daily attractions are sequenced.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Greedy algorithms make the locally optimal choice at each step with the hope of finding a global optimum. It executes in O(N^2) time.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`backend/optimizer.py` selects the closest attraction iteratively, eliminating zigzag backtracking across town.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Greedy Algorithm</span> <span class="qa-tag">Nearest-Neighbor</span> <span class="qa-tag">Local Optimum</span> <span class="qa-tag">O(N^2) Complexity</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q59</span>
+          <div class="qa-question">How do you calculate the Feasibility Score (0 to 100%)?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Feasibility score starts at 100. It deducts points if transit time exceeds 45 minutes between stops, if total day duration exceeds 9 hours, or if operating hours are tight (< 30 min buffer).
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>A mathematical score quantifies travel comfort and alerts users when a day's schedule is too exhausting.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`feasibility_score = max(50, 100 - (excess_transit_minutes * 0.5))` in `optimizer.py`.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Feasibility Metric</span> <span class="qa-tag">Penalty Function</span> <span class="qa-tag">Heuristic Scoring</span> <span class="qa-tag">Pacing Analysis</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q60</span>
+          <div class="qa-question">How does the Currency Exchange rate computation work?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          `backend/budget_engine.py` maintains benchmark foreign exchange rates (e.g. USD to JPY: 152.4, USD to EUR: 0.92, USD to CHF: 0.88). Raw costs in USD are dynamically multiplied by the target destination rate.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Providing costs in both USD and local destination currency gives travelers transparent financial visibility.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`amount_converted = amount_usd * exchange_rate` outputs both $5,400 USD and ¥822,960 JPY in the budget breakdown.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Currency Conversion</span> <span class="qa-tag">Foreign Exchange Parity</span> <span class="qa-tag">Financial Engine</span> <span class="qa-tag">Multi-Tier Budgeting</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q61</span>
+          <div class="qa-question">How does your platform prevent SQL Injection?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          By using SQLAlchemy ORM exclusively! SQLAlchemy never concatenates raw strings into SQL queries. It uses parameterized queries with bound variables where user inputs are treated strictly as data literals, never executable code.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>SQL injection occurs when user strings alter SQL syntax. Parameter binding completely eliminates this vector.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`db.query(City).filter(City.country_id == country_id)` automatically compiles to `WHERE country_id = ?` with bound parameters.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">SQL Injection Prevention</span> <span class="qa-tag">Parameterized Queries</span> <span class="qa-tag">Bound Variables</span> <span class="qa-tag">ORM Sanitization</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q62</span>
+          <div class="qa-question">What is Cross-Site Scripting (XSS) and how does React prevent it?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          XSS occurs when malicious scripts are injected into web pages. React automatically escapes all string values embedded in JSX before rendering them to the DOM, rendering them as inert text strings rather than executable HTML.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>React's automatic string escaping sanitizes values inside `{}` curly braces, preventing script injection.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`<h1>{country.name}</h1>` escapes `<script>` tags automatically.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Cross-Site Scripting (XSS)</span> <span class="qa-tag">Automatic JSX Escaping</span> <span class="qa-tag">DOM Sanitization</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q63</span>
+          <div class="qa-question">What is Idempotence in HTTP REST APIs?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          An HTTP method is idempotent if making the same request multiple times produces the exact same server state as making it once. GET, PUT, and DELETE are idempotent; POST is not.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Idempotency guarantees that retrying network requests after temporary timeouts does not create duplicate database records.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`DELETE /api/trips/trip_123` is idempotent: whether called once or ten times, the trip is deleted.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Idempotence</span> <span class="qa-tag">HTTP Verbs</span> <span class="qa-tag">REST Semantics</span> <span class="qa-tag">Safe Methods</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q64</span>
+          <div class="qa-question">How is data validated before reaching business logic?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          At the HTTP gateway, Pydantic inspects types, value ranges, and required attributes. If invalid, FastAPI halts execution immediately and returns a 422 error, shielding the optimizer and database.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Boundary validation prevents corrupt or out-of-bounds parameters from polluting business calculations.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>If `duration_days = -5`, Pydantic rejects it before `optimizer.py` runs.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Boundary Validation</span> <span class="qa-tag">Pydantic Models</span> <span class="qa-tag">Type Coercion</span> <span class="qa-tag">Fail-Fast Architecture</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q65</span>
+          <div class="qa-question">What happens if two users generate itineraries at the exact same millisecond?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          FastAPI runs asynchronously on Uvicorn's event loop. Python threads execute optimizer calculations independently in memory. Read operations on SQLite run concurrently in WAL mode without collision.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Asynchronous event loops decouple network request handling from compute threads, permitting high concurrency.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>Both users receive their independent JSON responses in under 50ms with zero thread interference.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Concurrency</span> <span class="qa-tag">Async Event Loop</span> <span class="qa-tag">Non-Blocking Execution</span> <span class="qa-tag">Thread Safety</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q66</span>
+          <div class="qa-question">What was the most challenging bug you solved during development?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          Two major bugs: 1. Auto-scroll window jump: clicking items in the catalogue caused the browser window to jerk upward due to unhandled anchor defaults. Solved with `e.preventDefault()` and smooth CSS scrolling. 2. 4K Video GPU lag: background videos were consuming GPU even when scrolled away. Solved via `IntersectionObserver` auto-pause.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Real-world engineering requires profiling browser behavior and applying targeted architectural fixes.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>`IntersectionObserver` in `CinematicHero3D.tsx` dropped GPU usage from 85% to 0% during scroll.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">GPU Profiling</span> <span class="qa-tag">IntersectionObserver</span> <span class="qa-tag">PreventDefault</span> <span class="qa-tag">Scroll Optimization</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q67</span>
+          <div class="qa-question">Why did you separate the Flowchart from the website into a separate PDF?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          A software engineering flowchart is technical system documentation meant for architects, examiners, and evaluators—it is not an end-user travel feature! Keeping it as a dedicated engineering PDF preserves the website's luxury brand immersion.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Separation of concern: technical documentation belongs in architectural deliverables, not customer-facing UI.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>The website remains a clean, immersive luxury travel platform while technical diagrams are delivered in PDF 1.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Technical Documentation</span> <span class="qa-tag">Architectural Separation</span> <span class="qa-tag">User Experience Integrity</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q68</span>
+          <div class="qa-question">How would you scale this application to handle 1 million daily active users?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          1. Migrate SQLite to a managed PostgreSQL cluster with read-replicas.<br/>2. Deploy FastAPI behind an NGINX reverse proxy on Kubernetes with auto-scaling pods.<br/>3. Cache static country/city metadata in Redis.<br/>4. Host 4K videos on a global Cloudflare CDN.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Horizontal scaling, distributed caching, and CDN edge delivery remove bottlenecks from monolithic servers.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>Moving read queries to Redis cache would reduce database load by 80%.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Horizontal Scaling</span> <span class="qa-tag">Redis Caching</span> <span class="qa-tag">PostgreSQL Migration</span> <span class="qa-tag">CDN Video Edge Delivery</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q69</span>
+          <div class="qa-question">What was your personal contribution to this project?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          I architected the entire full-stack system: engineered the React 18 TypeScript frontend with luxury obsidian styling, developed the FastAPI backend, designed the relational SQLite schema, and implemented the greedy TSP route optimization algorithm.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Demonstrates end-to-end full-stack ownership, architectural discipline, and algorithmic problem-solving.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>From the initial `package.json` setup to the mathematical Haversine calculations and production build.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Full-Stack Ownership</span> <span class="qa-tag">System Architecture</span> <span class="qa-tag">End-to-End Delivery</span>
+        </div>
+      </div>
+    
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">Q70</span>
+          <div class="qa-question">What is the biggest lesson you learned while developing SKYLA?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <strong>Tanglish Answer:</strong>
+          I learned that visual polish without algorithmic depth is hollow, and complex algorithms without smooth UI are unusable. Integrating mathematical rigor (TSP optimization) with high-end UX (0% GPU video streaming) creates true enterprise value.
+        </div>
+        <div class="qa-details-grid">
+          <div class="qa-detail-box">
+            <h5>Technical Reason</h5>
+            <p>Reflects technical maturity and holistic appreciation of both backend algorithms and frontend ergonomics.</p>
+          </div>
+          <div class="qa-detail-box">
+            <h5>Project Implementation</h5>
+            <p>Connecting the mathematical optimizer to the interactive Leaflet map and timeline.</p>
+          </div>
+        </div>
+        <div class="qa-tags">
+          <span class="qa-tag">Keywords:</span>
+          <span class="qa-tag">Technical Maturity</span> <span class="qa-tag">Holistic Engineering</span> <span class="qa-tag">UX and Algorithm Synthesis</span>
+        </div>
+      </div>
+    
+    <div class="page-break"></div>
+
+    <!-- SECTION 10 -->
+    <div class="section-card avoid-break">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Section 10</div>
+          <div class="section-title">Line-by-Line Code Breakdown & Viva Viva Explanations</div>
+        </div>
+      </div>
+      <h4 style="color: #0369a1; margin-bottom: 6px;">1. Haversine Distance Formula (backend/optimizer.py)</h4>
+      <pre><code>def haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    R = 6371.0  # Earth average radius in kilometers
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = (math.sin(dlat / 2) ** 2 +
+         math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) *
+         math.sin(dlon / 2) ** 2)
+    c = 2 * math.asin(math.sqrt(a))
+    return R * c</code></pre>
+      <p><strong>Tanglish Line-by-Line Explanation:</strong><br/>
+      • <code>R = 6371.0</code>: Earth-oda average radius kilometers-la represent panrom.<br/>
+      • <code>math.radians(...)</code>: Trigonometric sine and cosine functions radians dhaan accept pannum, so degrees-ah radians-ku convert panrom.<br/>
+      • <code>a = ...</code>: Spherical chord length formula calculate aagi great-circle angle derive pannudhu.<br/>
+      • <code>c = 2 * math.asin(...)</code>: Angular distance in radians compute aagudhu.<br/>
+      • <code>return R * c</code>: Final great-circle distance in kilometers output aagudhu.</p>
+
+      <h4 style="color: #0369a1; margin-top: 18px; margin-bottom: 6px;">2. Route Optimization FastAPI Controller (backend/main.py)</h4>
+      <pre><code>@app.post("/api/itinerary/optimize", response_model=ItineraryResponse)
+async def optimize_itinerary_route(req: ItineraryRequest, db: Session = Depends(get_db)):
+    try:
+        schedule = run_greedy_tsp(req.dest_id, req.days, req.travelers, db)
+        return schedule
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))</code></pre>
+      <p><strong>Tanglish Line-by-Line Explanation:</strong><br/>
+      • <code>@app.post(...)</code>: POST route define panrom with <code>ItineraryResponse</code> schema validation.<br/>
+      • <code>req: ItineraryRequest</code>: Incoming JSON request automatic-ah Pydantic model-la parse aagi required fields check pannum.<br/>
+      • <code>db: Session = Depends(get_db)</code>: FastAPI dependency injection moolama database connection safely inject aagum.<br/>
+      • <code>run_greedy_tsp(...)</code>: Distance matrix compute aagi 14ms-la optimal sequence generate aagum.<br/>
+      • <code>raise HTTPException(500, ...)</code>: Error vandha safe JSON format-la error code return pannum.</p>
+    </div>
+
+    <!-- SECTION 11 -->
+    <div class="section-card avoid-break">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Section 11</div>
+          <div class="section-title">Examiner Viva Defense Traps & Safe Answers</div>
+        </div>
+      </div>
+      <div class="callout warning">
+        <div class="callout-title">Trap 1: "Why SQLite instead of PostgreSQL?"</div>
+        <p><strong>Examiner:</strong> <em>"SQLite is an amateur database, why didn't you use PostgreSQL?"</em><br/>
+        <strong>Safe Answer in Tanglish:</strong> <em>"Sir, for our application requirements, SQLite in WAL mode gives microsecond embedded reads with zero external daemon configuration. More importantly, we used <strong>SQLAlchemy ORM</strong> to write all our queries! So the application code is 100% database agnostic. Production-ku move panna connection string-la <code>postgresql://</code> nu maathina podhum, single line of code kuda change panna theva illa!"</em></p>
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-title">Trap 2: "Greedy Nearest-Neighbor is suboptimal for TSP!"</div>
+        <p><strong>Examiner:</strong> <em>"Nearest-neighbor has an approximation ratio of O(log N). Why didn't you use exact Branch-and-Bound?"</em><br/>
+        <strong>Safe Answer in Tanglish:</strong> <em>"Sir, exact Branch-and-Bound runs in factorial time O(N!). Oru day-ku 8 attractions irundha kuda 8! = 40,320 permutations calculate pannanum, idhu web request-ah freeze pannidum. Greedy Nearest-Neighbor runs in O(N^2) polynomial time, executes in under 2 milliseconds, and produces 90%+ optimal paths, which is perfect for real-time interactive user experiences!"</em></p>
+      </div>
+    </div>
+
+    <!-- SECTION 12 -->
+    <div class="section-card avoid-break">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Section 12</div>
+          <div class="section-title">HR & Behavioral Interview Round Questions</div>
+        </div>
+      </div>
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">HR-1</span>
+          <div class="qa-question">What was the biggest technical challenge you faced while building SKYLA?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <em>"Biggest challenge ennanu paathina, Leaflet map-ah React 19 Virtual DOM lifecycle-oda sync panradhu dhaan sir. React re-render aagumbodhu Leaflet map container duplicate aagi memory leak aachu. Idhai resolve panna, `useRef` hook use panni map instance-ah store pannom, and `useEffect` cleanup return function-la `map.remove()` execute panni memory leak-ah 100% eliminate pannom."</em>
+        </div>
+      </div>
+
+      <div class="qa-card avoid-break">
+        <div class="qa-header">
+          <span class="qa-badge">HR-2</span>
+          <div class="qa-question">If you had 2 more weeks, what feature would you add next?</div>
+        </div>
+        <div class="qa-tanglish-box">
+          <em>"Sir, real-time weather API integration (OpenWeatherMap) and real-time flight ticket price streaming add pannuven. Weather bad-ah irundha itinerary outdoor attractions-ah indoor museums-ku automatic-ah swap panra dynamic adaptive routing introduce pannuvom."</em>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

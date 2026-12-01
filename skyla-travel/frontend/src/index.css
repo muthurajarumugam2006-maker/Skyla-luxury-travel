@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-bg: #050505;
+  --secondary-bg: #101010;
+  --primary-accent: #D4A64A;
+  --secondary-accent: #F5D58A;
+  --highlight-glow: #FFD98A;
+  --border-gold: rgba(212, 166, 74, 0.25);
+  --text-primary: #FDFBF7;
+  --text-champagne: #E8D8B8;
+
+  /* Bootstrap 5 Theme Token Overrides for Complete Luxury Alignment */
+  --bs-body-bg: #050505;
+  --bs-body-color: #FDFBF7;
+  --bs-primary: #D4A64A;
+  --bs-secondary: #101010;
+  --bs-link-color: #D4A64A;
+  --bs-link-hover-color: #F5D58A;
+  --bs-border-color: rgba(212, 166, 74, 0.25);
+}
+
+@layer base {
+  html, body {
+    background-color: #050505 !important;
+    color: #FDFBF7 !important;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.02em;
+    color: #FDFBF7;
+  }
+
+  a {
+    color: #D4A64A;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: #F5D58A;
+  }
+}
+
+/* Custom luxury scrollbar in Metallic Gold & Deep Black */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2315;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A64A;
+}
+
+/* Glassmorphism & Gold Glow utilities matching exact reference palette */
+.glass-panel {
+  background: rgba(16, 16, 16, 0.88) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 166, 74, 0.22) !important;
+}
+
+.glass-panel-gold {
+  background: rgba(16, 16, 16, 0.94) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 166, 74, 0.38) !important;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 166, 74, 0.15) !important;
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(212, 166, 74, 0.25) !important;
+}
+
+.gold-glow-lg {
+  box-shadow: 0 0 45px rgba(212, 166, 74, 0.35) !important;
+}
+
+/* Metallic Gold Text Gradient */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #FFD98A 0%, #D4A64A 50%, #9E7628 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-badge {
+  background: linear-gradient(135deg, rgba(212, 166, 74, 0.15) 0%, rgba(245, 213, 138, 0.08) 100%);
+  border: 1px solid rgba(212, 166, 74, 0.35);
+  color: #F5D58A;
+}
+
+.btn-metallic-gold {
+  background: linear-gradient(135deg, #D4A64A 0%, #F5D58A 50%, #D4A64A 100%) !important;
+  color: #050505 !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(212, 166, 74, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-metallic-gold:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 28px rgba(212, 166, 74, 0.45) !important;
+  transform: translateY(-1px);
+}
+
+/* Leaflet Map overrides for Deep Black & Metallic Gold theme */
+.leaflet-container {
+  background-color: #050505 !important;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #101010 !important;
+  color: #FDFBF7 !important;
+  border: 1px solid #D4A64A !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 20px rgba(212, 166, 74, 0.2) !important;
+}
+
+.leaflet-popup-tip {
+  background: #101010 !important;
+}
+
+.leaflet-control-zoom a {
+  background: #101010 !important;
+  color: #D4A64A !important;
+  border-color: #2A2315 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #181818 !important;
+  color: #F5D58A !important;
+}
+
+/* Cinematic Transitions */
+@keyframes lightSweep {
+  0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+  30% { opacity: 0.6; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+@keyframes cinematicTitle {
+  0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes clipProgress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes horizonGlow {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.04); }
+}
+
+.animate-light-sweep {
+  animation: lightSweep 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cinematic-title {
+  animation: cinematicTitle 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-clip-progress {
+  animation: clipProgress 5.5s linear infinite;
+  transform-origin: left;
+}
+
+.animate-horizon-glow {
+  animation: horizonGlow 8s ease-in-out infinite;
+}
